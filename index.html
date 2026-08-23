@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LuminaLearn | Glowing Education Hub</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #070716;
+        --panel: rgba(18, 20, 48, 0.74);
+        --panel-strong: rgba(28, 30, 70, 0.9);
+        --text: #f7fbff;
+        --muted: #bbc5ff;
+        --cyan: #58f1ff;
+        --pink: #ff63d8;
+        --violet: #8c6dff;
+        --green: #76ffb8;
+        --shadow: 0 0 38px rgba(88, 241, 255, 0.28);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: radial-gradient(circle at top left, rgba(88, 241, 255, 0.18), transparent 30%), var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      .aurora {
+        position: fixed;
+        width: 34rem;
+        height: 34rem;
+        border-radius: 999px;
+        filter: blur(70px);
+        opacity: 0.32;
+        pointer-events: none;
+        z-index: -1;
+        animation: drift 12s ease-in-out infinite alternate;
+      }
+      .aurora-one { background: var(--cyan); top: 5%; left: -10rem; }
+      .aurora-two { background: var(--pink); right: -12rem; bottom: 0; animation-delay: -4s; }
+
+      @keyframes drift { to { transform: translate(60px, -40px) scale(1.12); } }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(18px);
+        background: rgba(7, 7, 22, 0.68);
+        border-bottom: 1px solid rgba(255,255,255,0.09);
+      }
+      .nav {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .logo, .nav-links a { color: var(--text); text-decoration: none; font-weight: 800; }
+      .logo { display: inline-flex; gap: 0.75rem; align-items: center; font-size: 1.2rem; }
+      .logo-orb { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, var(--cyan), var(--pink)); box-shadow: 0 0 22px var(--cyan); }
+      .nav-links { display: flex; gap: 1.25rem; }
+      .nav-links a { color: var(--muted); font-weight: 700; }
+      .nav-links a:hover { color: var(--cyan); text-shadow: 0 0 14px var(--cyan); }
+      .nav-toggle { display: none; }
+
+      .hero, .section {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+      .hero {
+        min-height: calc(100vh - 76px);
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 2rem;
+        padding: 4rem 0;
+      }
+      .eyebrow { color: var(--green); text-transform: uppercase; letter-spacing: 0.18em; font-weight: 800; font-size: 0.78rem; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { font-size: clamp(2.7rem, 7vw, 6.4rem); line-height: 0.92; letter-spacing: -0.08em; text-shadow: 0 0 36px rgba(140, 109, 255, 0.55); }
+      h2 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1; letter-spacing: -0.05em; }
+      .hero-text, .muted { color: var(--muted); font-size: 1.08rem; line-height: 1.8; }
+      .hero-actions, .stats { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+      .button {
+        border: 0;
+        border-radius: 999px;
+        padding: 0.9rem 1.2rem;
+        color: var(--text);
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .primary { background: linear-gradient(135deg, var(--cyan), var(--violet)); box-shadow: var(--shadow); }
+      .ghost { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); }
+      .stats { margin-top: 2rem; }
+      .stats div, .hero-card, .planner-card, .quiz-panel, .resource-list article, .course-card {
+        border: 1px solid rgba(255,255,255,0.13);
+        background: var(--panel);
+        box-shadow: var(--shadow);
+        border-radius: 28px;
+      }
+      .stats div { padding: 1rem; min-width: 130px; }
+      .stats strong { display: block; font-size: 1.6rem; color: var(--cyan); }
+      .stats span { color: var(--muted); font-size: 0.85rem; }
+      .hero-card { padding: 2rem; position: relative; overflow: hidden; }
+      .card-topline { position: absolute; inset: 0 0 auto; height: 5px; background: linear-gradient(90deg, var(--cyan), var(--pink)); }
+      .progress-ring { width: 160px; height: 160px; border-radius: 50%; margin: 1.8rem auto; display: grid; place-items: center; background: conic-gradient(var(--green) 78%, rgba(255,255,255,0.13) 0); box-shadow: 0 0 32px rgba(118,255,184,0.35); }
+      .progress-ring span { width: 112px; height: 112px; border-radius: 50%; background: var(--panel-strong); display: grid; place-items: center; font-weight: 900; font-size: 1.6rem; }
+      .section { padding: 5rem 0; }
+      .section-heading { max-width: 720px; margin-bottom: 2rem; }
+      .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .course-card { padding: 1.3rem; transition: transform .2s ease, border-color .2s ease; }
+      .course-card:hover { transform: translateY(-8px); border-color: var(--cyan); }
+      .course-card .icon { font-size: 2rem; filter: drop-shadow(0 0 12px var(--cyan)); }
+      .split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 2rem; align-items: start; }
+      .planner-card { padding: 1.4rem; display: grid; gap: 1rem; }
+      label { display: grid; gap: 0.45rem; color: var(--muted); font-weight: 700; }
+      select, input { width: 100%; border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 0.9rem; background: rgba(255,255,255,0.08); color: var(--text); }
+      .plan-output { color: var(--text); line-height: 1.7; }
+      .quiz-panel { padding: 1.5rem; display: grid; grid-template-columns: 1fr 180px; gap: 1rem; }
+      .answers { display: grid; gap: 0.75rem; }
+      .answer { text-align: left; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); }
+      .answer.correct { outline: 2px solid var(--green); }
+      .answer.wrong { outline: 2px solid var(--pink); }
+      .score-box { display: grid; place-items: center; gap: 1rem; background: rgba(255,255,255,0.06); border-radius: 22px; padding: 1rem; }
+      .score-box strong { font-size: 3rem; color: var(--green); text-shadow: 0 0 22px var(--green); }
+      .resource-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+      .resource-list article { padding: 1.2rem; }
+      footer { text-align: center; color: var(--muted); padding: 2rem; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+      @media (max-width: 800px) {
+        .hero, .split, .quiz-panel { grid-template-columns: 1fr; }
+        .course-grid, .resource-list { grid-template-columns: 1fr; }
+        .nav-toggle { display: inline-grid; place-items: center; background: rgba(255,255,255,0.08); color: var(--text); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: .6rem .8rem; }
+        .nav-links { position: absolute; top: 76px; right: 16px; left: 16px; display: none; flex-direction: column; padding: 1rem; border-radius: 20px; background: var(--panel-strong); }
+        .nav-links.open { display: flex; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="aurora aurora-one"></div>
+    <div class="aurora aurora-two"></div>
+
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <a class="logo" href="#hero" aria-label="LuminaLearn home">
+          <span class="logo-orb"></span>
+          LuminaLearn
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span class="sr-only">Toggle menu</span>
+          ☰
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="#courses">Courses</a>
+          <a href="#planner">Planner</a>
+          <a href="#quiz">Quiz</a>
+          <a href="#resources">Resources</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Interactive learning that shines</p>
+          <h1>Build brilliant study habits with a glowing educational hub.</h1>
+          <p class="hero-text">
+            Explore focused courses, generate a daily study plan, test your knowledge, and keep momentum with beautiful progress tools.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#courses">Start learning</a>
+            <a class="button ghost" href="#planner">Create plan</a>
+          </div>
+          <div class="stats" aria-label="Learning platform highlights">
+            <div><strong>36</strong><span>Micro lessons</span></div>
+            <div><strong>12</strong><span>Skill paths</span></div>
+            <div><strong>24/7</strong><span>Self-paced</span></div>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Featured lesson dashboard">
+          <div class="card-topline"></div>
+          <h2>Today’s focus</h2>
+          <p>Master active recall in three short steps.</p>
+          <div class="progress-ring" aria-hidden="true"><span>78%</span></div>
+          <ul>
+            <li>Read the concept card</li>
+            <li>Answer without notes</li>
+            <li>Review mistakes quickly</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="courses">
+        <div class="section-heading">
+          <p class="eyebrow">Choose your path</p>
+          <h2>Glowing courses for core skills</h2>
+        </div>
+        <div class="course-grid" id="course-grid"></div>
+      </section>
+
+      <section class="section split" id="planner">
+        <div>
+          <p class="eyebrow">Smart study planner</p>
+          <h2>Generate a focused study session</h2>
+          <p class="muted">Pick a subject and available time. LuminaLearn creates a practical session with learning, practice, and reflection blocks.</p>
+        </div>
+        <form class="planner-card" id="planner-form">
+          <label>
+            Subject
+            <select id="subject">
+              <option>Mathematics</option>
+              <option>Science</option>
+              <option>Reading</option>
+              <option>History</option>
+              <option>Coding</option>
+            </select>
+          </label>
+          <label>
+            Minutes available
+            <input id="minutes" type="number" min="15" max="180" value="45" />
+          </label>
+          <button class="button primary" type="submit">Build my plan</button>
+          <div class="plan-output" id="plan-output" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="section" id="quiz">
+        <div class="quiz-panel">
+          <div>
+            <p class="eyebrow">Quick check</p>
+            <h2 id="quiz-question">Loading question…</h2>
+            <div class="answers" id="answers"></div>
+          </div>
+          <div class="score-box">
+            <span>Score</span>
+            <strong id="score">0</strong>
+            <button class="button ghost" id="next-question" type="button">Next question</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section resources" id="resources">
+        <div class="section-heading">
+          <p class="eyebrow">Resource library</p>
+          <h2>Study strategies that work</h2>
+        </div>
+        <div class="resource-list">
+          <article><h3>Spaced repetition</h3><p>Review ideas right before you forget them to make memories stronger.</p></article>
+          <article><h3>Active recall</h3><p>Close your notes and retrieve the answer from memory before checking.</p></article>
+          <article><h3>Interleaving</h3><p>Mix related problem types so your brain learns when to use each strategy.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 LuminaLearn. Keep curiosity glowing.</p>
+    </footer>
+
+    <script>
+      const courses = [
+        { icon: "🧮", title: "Math Momentum", text: "Practice algebra, geometry, and problem-solving with bite-sized challenges." },
+        { icon: "🔬", title: "Science Spark", text: "Understand ecosystems, forces, cells, and experiments through simple models." },
+        { icon: "📚", title: "Reading Lab", text: "Improve comprehension, vocabulary, and evidence-based writing." },
+        { icon: "🌍", title: "History Quest", text: "Connect timelines, causes, and cultures with memorable story maps." },
+        { icon: "💻", title: "Code Glow", text: "Learn web basics, logic, debugging, and creative programming projects." },
+        { icon: "🎯", title: "Exam Strategy", text: "Use recall, spacing, and calm test routines to perform with confidence." },
+      ];
+
+      const questions = [
+        {
+          question: "Which study method asks you to retrieve answers without looking at notes?",
+          answers: ["Active recall", "Highlighting only", "Cramming"],
+          correct: 0,
+        },
+        {
+          question: "What does spaced repetition help you do?",
+          answers: ["Forget faster", "Review at useful intervals", "Avoid practice"],
+          correct: 1,
+        },
+        {
+          question: "Why is interleaving useful?",
+          answers: ["It mixes related skills", "It removes feedback", "It shortens sleep"],
+          correct: 0,
+        },
+      ];
+
+      const courseGrid = document.querySelector("#course-grid");
+      const plannerForm = document.querySelector("#planner-form");
+      const planOutput = document.querySelector("#plan-output");
+      const navToggle = document.querySelector(".nav-toggle");
+      const navLinks = document.querySelector("#nav-links");
+      const questionEl = document.querySelector("#quiz-question");
+      const answersEl = document.querySelector("#answers");
+      const scoreEl = document.querySelector("#score");
+      const nextButton = document.querySelector("#next-question");
+
+      let currentQuestion = 0;
+      let score = 0;
+      let answered = false;
+
+      courseGrid.innerHTML = courses.map(course => `
+        <article class="course-card">
+          <div class="icon" aria-hidden="true">${course.icon}</div>
+          <h3>${course.title}</h3>
+          <p class="muted">${course.text}</p>
+        </article>
+      `).join("");
+
+      navToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      plannerForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const subject = document.querySelector("#subject").value;
+        const minutes = Number(document.querySelector("#minutes").value);
+        const learn = Math.max(8, Math.round(minutes * 0.4));
+        const practice = Math.max(5, Math.round(minutes * 0.45));
+        const reflect = Math.max(2, minutes - learn - practice);
+
+        planOutput.innerHTML = `
+          <strong>${minutes}-minute ${subject} session</strong>
+          <ol>
+            <li>${learn} min: learn one key concept and write a simple example.</li>
+            <li>${practice} min: solve practice questions without notes.</li>
+            <li>${reflect} min: review errors and schedule tomorrow's quick recap.</li>
+          </ol>
+        `;
+      });
+
+      function renderQuestion() {
+        answered = false;
+        const item = questions[currentQuestion];
+        questionEl.textContent = item.question;
+        answersEl.innerHTML = item.answers.map((answer, index) => `
+          <button class="button answer" type="button" data-index="${index}">${answer}</button>
+        `).join("");
+      }
+
+      answersEl.addEventListener("click", event => {
+        const button = event.target.closest(".answer");
+        if (!button || answered) return;
+        answered = true;
+        const selected = Number(button.dataset.index);
+        const correct = questions[currentQuestion].correct;
+        if (selected === correct) {
+          score += 1;
+          scoreEl.textContent = score;
+        }
+        document.querySelectorAll(".answer").forEach((answerButton, index) => {
+          answerButton.classList.add(index === correct ? "correct" : "wrong");
+        });
+      });
+
+      nextButton.addEventListener("click", () => {
+        currentQuestion = (currentQuestion + 1) % questions.length;
+        renderQuestion();
+      });
+
+      renderQuestion();
+    </script>
+  </body>
+</html>
